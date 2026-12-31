@@ -1,4 +1,5 @@
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { GithubIcon } from "./Icons";
 import Link from "next/link";
 import { SITE } from "@/data/site";
 import { BrandMark } from "./Navbar";
@@ -27,7 +28,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] px-3.5 py-1.5 font-mono text-xs text-[var(--ink)] transition hover:border-[var(--ink)]"
               >
-                <Github className="h-3.5 w-3.5" />
+                <GithubIcon className="h-3.5 w-3.5" />
                 {SITE.githubHandle}
               </a>
             </div>
@@ -121,7 +122,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-2 border-t border-[var(--line)] pt-6 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono">© {new Date().getFullYear()} KotakBulat · Built with Next.js &amp; Tailwind CSS.</p>
+          <p className="font-mono">© 2026 KotakBulat · Built with Next.js &amp; Tailwind CSS.</p>
           <p className="font-mono">
             Source-linked index · Hosted on Vercel
           </p>
