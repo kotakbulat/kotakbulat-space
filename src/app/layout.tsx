@@ -26,6 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://kotakbulat.space"),
   title: {
     default: `${SITE.name} — Projects, Docs, Content & Digital Products`,
     template: `%s · ${SITE.name}`,

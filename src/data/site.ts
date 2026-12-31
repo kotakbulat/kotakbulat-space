@@ -6,9 +6,8 @@ export const SITE = {
   owner: "Hoki (kotakbulat)",
   githubProfile: "https://github.com/kotakbulat",
   githubHandle: "@kotakbulat",
-  // Existing interactive playground (my-vercel-hobby-app).
-  // After the Option 1 domain swap, update this to "https://lab.kotakbulat.space".
-  labUrl: "https://www.kotakbulat.space",
+  // Existing interactive playground (my-vercel-hobby-app), live at lab.kotakbulat.space.
+  labUrl: "https://lab.kotakbulat.space",
   plannedRootDomain: "https://kotakbulat.space",
   plannedLabDomain: "https://lab.kotakbulat.space",
   youtubeUrl: "https://www.youtube.com/@kotakbulat",
