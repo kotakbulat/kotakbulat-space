@@ -183,6 +183,7 @@ export function InteractiveBackground() {
           for (let i = 0; i < ripples.length; i++) {
             const rp = ripples[i];
             const progress = (now - rp.bornAt) / rp.duration;
+            if (progress <= 0 || progress >= 1) continue;
             const radius = progress * rp.maxRadius;
             const dx = x - rp.x;
             const dy = y - rp.y;
@@ -246,6 +247,7 @@ export function InteractiveBackground() {
       for (let i = 0; i < ripples.length; i++) {
         const rp = ripples[i];
         const progress = (now - rp.bornAt) / rp.duration;
+        if (progress <= 0 || progress >= 1) continue;
         const radius = progress * rp.maxRadius;
         const alpha = (1 - progress) * (isDark ? 0.35 : 0.25);
         ctx.strokeStyle = `rgba(${accentRgb}, ${alpha.toFixed(3)})`;
