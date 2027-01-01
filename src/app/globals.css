@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --bg: #f6f4ef;
   --surface: #ffffff;
@@ -44,4 +46,39 @@ body {
     linear-gradient(to right, var(--line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--line) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+@keyframes kb-orb-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4vw, 3vh, 0) scale(1.06);
+  }
+}
+
+@keyframes kb-orb-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-4vw, -3vh, 0) scale(1.08);
+  }
+}
+
+.kb-orb-a {
+  animation: kb-orb-drift-a 22s ease-in-out infinite;
+}
+
+.kb-orb-b {
+  animation: kb-orb-drift-b 26s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kb-orb-a,
+  .kb-orb-b {
+    animation: none;
+  }
 }

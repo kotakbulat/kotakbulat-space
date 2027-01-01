@@ -4,12 +4,10 @@ export const SITE = {
   description:
     "An architectural studio and public index for Hoki's open-source engineering projects, technical documentation, research essays, creator workflows, and digital kits.",
   owner: "Hoki (kotakbulat)",
+  url: "https://kotakbulat.space",
+  repoUrl: "https://github.com/kotakbulat/kotakbulat-space",
   githubProfile: "https://github.com/kotakbulat",
   githubHandle: "@kotakbulat",
-  // Existing interactive playground (my-vercel-hobby-app), live at lab.kotakbulat.space.
-  labUrl: "https://lab.kotakbulat.space",
-  plannedRootDomain: "https://kotakbulat.space",
-  plannedLabDomain: "https://lab.kotakbulat.space",
   youtubeUrl: "https://www.youtube.com/@kotakbulat",
   nav: [
     { label: "Projects", href: "/projects" },

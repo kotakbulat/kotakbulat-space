@@ -6,7 +6,7 @@ import { BrandMark } from "./Navbar";
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-[var(--line)] bg-[var(--surface)]">
+    <footer className="relative z-10 mt-24 border-t border-[var(--line)] bg-[var(--surface)]/90 backdrop-blur-sm">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
         <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
@@ -97,23 +97,23 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <a
-                  href={SITE.labUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[var(--ink)] hover:text-[var(--accent)]"
-                >
-                  Interactive Lab
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </li>
-              <li>
-                <a
                   href={SITE.githubProfile}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-[var(--ink)] hover:text-[var(--accent)]"
                 >
                   GitHub Repositories
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SITE.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[var(--ink)] hover:text-[var(--accent)]"
+                >
+                  Website Source
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </li>

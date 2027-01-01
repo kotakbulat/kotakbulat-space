@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -78,15 +78,6 @@ export function Navbar() {
               </Link>
             );
           })}
-          <a
-            href={SITE.labUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ml-1 inline-flex items-center gap-1 rounded-full border border-[var(--line)] px-3.5 py-1.5 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-          >
-            Lab
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
         </nav>
 
         <div className="flex items-center gap-2">
@@ -115,16 +106,6 @@ export function Navbar() {
                 {item.label}
               </Link>
             ))}
-            <a
-              href={SITE.labUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setOpen(false)}
-              className="mt-1 inline-flex items-center justify-between rounded-lg border border-[var(--line)] px-3 py-2 text-sm font-medium text-[var(--ink)]"
-            >
-              Interactive Lab
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
           </nav>
         </div>
       )}

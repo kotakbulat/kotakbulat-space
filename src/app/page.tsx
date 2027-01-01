@@ -3,7 +3,7 @@ import {
   ArrowUpRight,
   BookOpen,
   Box,
-  FlaskConical,
+  Cpu,
   Layers,
   Package,
 } from "lucide-react";
@@ -13,7 +13,11 @@ import { ProjectCatalog } from "@/components/ProjectCatalog";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { CONTENTS } from "@/data/contents";
 import { PRODUCTS } from "@/data/products";
-import { FEATURED_PROJECTS, PROJECTS } from "@/data/projects";
+import {
+  FEATURED_PROJECTS,
+  PROJECT_CATEGORIES,
+  PROJECTS,
+} from "@/data/projects";
 import { SITE } from "@/data/site";
 
 export default function HomePage() {
@@ -21,7 +25,6 @@ export default function HomePage() {
     <>
       {/* Editorial Hero */}
       <section className="relative overflow-hidden border-b border-[var(--line)]">
-        <div className="architectural-grid pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_top,black_40%,transparent_80%)]" />
         <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
           <div className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
             <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
@@ -34,7 +37,7 @@ export default function HomePage() {
           </h1>
 
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
-            Every experiment from the lab — browser studios, local AI vision
+            Every build from the studio — browser studios, local AI vision
             systems, quantitative simulators, parametric CAD blueprints, essays,
             and starter kits — organized in one fast index with direct links to
             every GitHub repository.
@@ -71,7 +74,7 @@ export default function HomePage() {
               { icon: Layers, label: "Open-Source Repos", value: `${PROJECTS.length}` },
               { icon: BookOpen, label: "Research Notes", value: `${CONTENTS.length}` },
               { icon: Package, label: "Digital Kits", value: `${PRODUCTS.length}` },
-              { icon: FlaskConical, label: "Interactive Lab", value: "Live" },
+              { icon: Cpu, label: "Engineering Areas", value: `${PROJECT_CATEGORIES.length}` },
             ].map((stat) => (
               <div key={stat.label} className="flex items-start gap-3">
                 <stat.icon className="mt-0.5 h-4 w-4 text-[var(--accent)]" />
@@ -113,7 +116,7 @@ export default function HomePage() {
           {FEATURED_PROJECTS.map((project, idx) => (
             <article
               key={project.slug}
-              className="group grid overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--surface)] lg:grid-cols-12"
+              className="group grid overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--surface)]/90 backdrop-blur-sm lg:grid-cols-12"
             >
               <Link
                 href={`/projects/${project.slug}`}
@@ -185,7 +188,7 @@ export default function HomePage() {
       </section>
 
       {/* Complete 12-Project Directory */}
-      <section className="border-y border-[var(--line)] bg-[var(--surface-muted)]/45 py-20">
+      <section className="border-y border-[var(--line)] bg-[var(--surface-muted)]/35 py-20 backdrop-blur-[2px]">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -232,7 +235,7 @@ export default function HomePage() {
             <Link
               key={item.slug}
               href={`/content/${item.slug}`}
-              className="group flex flex-col rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 transition hover:border-[var(--ink)]/45"
+              className="group flex flex-col rounded-2xl border border-[var(--line)] bg-[var(--surface)]/90 p-6 backdrop-blur-sm transition hover:border-[var(--ink)]/45"
             >
               <div className="flex items-center justify-between font-mono text-[11px] text-[var(--ink-muted)]">
                 <span className="rounded-full bg-[var(--surface-muted)] px-2.5 py-0.5 uppercase tracking-wider text-[var(--accent)]">
@@ -282,7 +285,7 @@ export default function HomePage() {
             <Link
               key={product.slug}
               href={`/products/${product.slug}`}
-              className="group flex flex-col rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 transition hover:border-[var(--ink)]/45"
+              className="group flex flex-col rounded-2xl border border-[var(--line)] bg-[var(--surface)]/90 p-5 backdrop-blur-sm transition hover:border-[var(--ink)]/45"
             >
               <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider">
                 <span className="inline-flex items-center gap-1 text-[var(--ink-muted)]">
@@ -311,38 +314,6 @@ export default function HomePage() {
               </span>
             </Link>
           ))}
-        </div>
-      </section>
-
-      {/* Interactive Playground Callout */}
-      <section className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-[var(--line)] bg-[#101419] px-7 py-12 text-[#f2efe9] sm:px-12 sm:py-16">
-          <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#f06440]">
-                <FlaskConical className="h-3.5 w-3.5" />
-                Live Browser Playground
-              </div>
-              <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-                Looking for the interactive React &amp; Three.js demos?
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-white/70 sm:text-base">
-                The original 6 interactive mini-projects (Counter, Mock Feeds,
-                Modular Dashboard, Voucher Generator, Affiliation Flow, and
-                Animation Showcase) remain live inside the dedicated playground
-                app.
-              </p>
-            </div>
-            <a
-              href={SITE.labUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#f06440] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#e05531]"
-            >
-              Open Interactive Lab
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-          </div>
         </div>
       </section>
     </>

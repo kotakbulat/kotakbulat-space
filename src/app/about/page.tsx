@@ -1,4 +1,4 @@
-import { ArrowUpRight, FlaskConical } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "@/components/Icons";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -7,7 +7,7 @@ import { SITE } from "@/data/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About KotakBulat — Hoki's engineering lab, documentation hub, and digital product studio.",
+    "About KotakBulat — Hoki's engineering studio, documentation hub, and digital product index.",
 };
 
 export default function AboutPage() {
@@ -69,16 +69,6 @@ export default function AboutPage() {
         >
           <GithubIcon className="h-4 w-4" />
           GitHub ({SITE.githubHandle})
-          <ArrowUpRight className="h-4 w-4" />
-        </a>
-        <a
-          href={SITE.labUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-6 py-3 text-sm font-medium text-[var(--ink)] hover:border-[var(--ink)]"
-        >
-          <FlaskConical className="h-4 w-4 text-[var(--accent)]" />
-          Interactive Lab
           <ArrowUpRight className="h-4 w-4" />
         </a>
         <Link

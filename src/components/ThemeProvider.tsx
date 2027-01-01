@@ -31,15 +31,15 @@ function subscribe(callback: () => void) {
 }
 
 function getSnapshot(): Theme {
-  return window.localStorage.getItem(STORAGE_KEY) === "dark" ? "dark" : "light";
+  return window.localStorage.getItem(STORAGE_KEY) === "light" ? "light" : "dark";
 }
 
 function getServerSnapshot(): Theme {
-  return "light";
+  return "dark";
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: "light",
+  theme: "dark",
   toggleTheme: () => {},
 });
 
@@ -51,7 +51,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, [theme]);
 
   const toggleTheme = useCallback(() => {
-    const next: Theme = getSnapshot() === "light" ? "dark" : "light";
+    const next: Theme = getSnapshot() === "dark" ? "light" : "dark";
     window.localStorage.setItem(STORAGE_KEY, next);
     document.documentElement.classList.toggle("dark", next === "dark");
     listeners.forEach((fn) => fn());
