@@ -3,7 +3,9 @@ export type ProjectCategory =
   | "Creative Studios"
   | "Simulation & Quant"
   | "Creator Tooling"
-  | "CAD & Hardware";
+  | "CAD & Hardware"
+  | "Web Games"
+  | "Android & Mobile";
 
 export type ProjectVisualType =
   | "web-daw"
@@ -17,7 +19,12 @@ export type ProjectVisualType =
   | "meme-indexer"
   | "yt-style-analyzer"
   | "yt-downloader"
-  | "mounting-bracket";
+  | "mounting-bracket"
+  | "bluearchive-soulslike"
+  | "grand-metropolis"
+  | "ai-mind-map"
+  | "screen-translator"
+  | "tactical-operator";
 
 export interface ProjectImage {
   src: string;
@@ -54,6 +61,8 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
   "Simulation & Quant",
   "Creator Tooling",
   "CAD & Hardware",
+  "Web Games",
+  "Android & Mobile",
 ];
 
 export const PROJECTS: Project[] = [
@@ -497,6 +506,186 @@ export const PROJECTS: Project[] = [
         caption: "Section cut verifying wall thickness, gusset geometry, and M4 fastener clearance.",
       },
     ],
+  },
+  {
+    slug: "bluearchive-soulslike",
+    index: "13",
+    title: "KIVOTOS: PEROROZILLA",
+    subtitle: "Offline Three.js 3D boss-raid action game with adaptive AI",
+    category: "Web Games",
+    featured: false,
+    year: "2026",
+    status: "Open Source",
+    runtime: "Browser WebGL (No Bundler)",
+    summary:
+      "Third-person boss-raid game inspired by Blue Archive and Soulslike combat responsiveness. Switch live between 3 squad members against a 2-phase Perorozilla raid boss that tracks 13 player habits and adapts in real time.",
+    problem:
+      "Browser-based 3D action prototypes often rely on complex bundler toolchains and static enemy scripts that never react to how the player actually fights.",
+    approach:
+      "Vendors Three.js 0.188 and GLB models locally for zero-build offline play via ES import maps, pairing Active Reload, i-frame Dodge Roll, and EX tactical counters with a 13-habit Adaptation Engine and post-match Memory Dossier.",
+    highlights: [
+      "Live 3-character squad switching (Yuuka, Hasumi, Suzumi) with role-authentic bot AI piloting teammates",
+      "Third-person gunplay with weakpoint damage, Active Reload timing, i-frame Dodge Roll, and Perfect Dodge",
+      "Shared EX gauge counters (Barrier vs Beams, Flashbang vs Gold Charges, Piercing Rail vs Mini-Peroros)",
+      "Perorozilla 2-phase boss with 13-habit Adaptation Engine, diegetic callouts, cross-retry memory, and ?demo mode",
+    ],
+    architecture: [
+      { layer: "Engine & Assets", detail: "src/engine/ — scene, arena, GLB loader, camera, input, VFX, and vendored Three.js 0.188" },
+      { layer: "Combat & Squad", detail: "src/combat/ — characters, weapons, squad coordination, bot AI, and CombatResolver" },
+      { layer: "Boss & Adaptation", detail: "src/boss/ — Perorozilla 2-phase loop, attack catalog, minions, and 13-habit adaptation engine" },
+      { layer: "UI & Audio", detail: "src/ui/ (Schale HUD & Memory Dossier) + src/audio/ (procedural Web Audio SFX & 2-phase synth-rock)" },
+    ],
+    stack: ["JavaScript", "Three.js 0.188", "GLB Models", "Web Audio API", "HTML5"],
+    quickStart: [
+      { label: "Clone & run offline server", command: "git clone https://github.com/kotakbulat/bluearchive-soulslike.git\ncd bluearchive-soulslike\nnode notes/serve.cjs" },
+      { label: "Open game or auto demo", command: "http://127.0.0.1:8123\nhttp://127.0.0.1:8123/?demo" },
+    ],
+    githubUrl: "https://github.com/kotakbulat/bluearchive-soulslike",
+    repoName: "kotakbulat/bluearchive-soulslike",
+    visualType: "bluearchive-soulslike",
+  },
+  {
+    slug: "grand-metropolis",
+    index: "14",
+    title: "Grand Metropolis",
+    subtitle: "Zero-dependency Art Deco multiplayer board game & WS server",
+    category: "Web Games",
+    featured: false,
+    year: "2026",
+    status: "Open Source",
+    runtime: "Node.js ESM + Canvas 2D",
+    summary:
+      "Heirloom Art Deco 40-space tabletop property-trading game built for private-room multiplayer with zero npm dependencies and zero build step — featuring a pure-Node RFC 6455 WebSocket server, AI rivals, and a bonus Wkwkland Indonesia perks mode.",
+    problem:
+      "Browser board games usually pull in bulky framework stacks, external databases, or public lobby clutter just to host a private match with friends.",
+    approach:
+      "Runs shared authoritative ES module rules across both a custom pure-Node WebSocket server and local offline mode, paired with 6-character private invite codes, reconnect tokens, live chat, and a high-DPI Canvas 2D board.",
+    highlights: [
+      "Full 40-space rules: GO bonus, triple doubles to Jail, live auctions, color-group double rent, hotels, mortgaging, and trading",
+      "Private rooms only: 6-character codes, /?room=CODE invite links, host lock, kick, session-token reconnect, and AI bot backfill",
+      "Custom zero-dependency RFC 6455 WebSocket server (server/ws.js) and private room manager (server/rooms.js)",
+      "Bonus Wkwkland Indonesia perks dataset, reactive player style tags, procedural Web Audio SFX, and automated test suite",
+    ],
+    architecture: [
+      { layer: "Shared Rules & AI", detail: "shared/engine.js, shared/ai.js, shared/board-data.js, shared/wkwkland-data.js" },
+      { layer: "Multiplayer Server", detail: "server.js (static HTTP) + server/ws.js (RFC 6455 WS) + server/rooms.js" },
+      { layer: "Canvas & UI", detail: "public/js/board-renderer.js, audio.js, net.js, ui.js, main.js" },
+    ],
+    stack: ["Node.js ESM", "WebSockets (RFC 6455)", "Canvas 2D", "Web Audio API", "Vanilla JS"],
+    quickStart: [
+      { label: "Clone & launch (no npm install)", command: "git clone https://github.com/kotakbulat/grand-metropolis.git\ncd grand-metropolis\nnpm start" },
+      { label: "Run verification suite", command: "npm test" },
+    ],
+    githubUrl: "https://github.com/kotakbulat/grand-metropolis",
+    repoName: "kotakbulat/grand-metropolis",
+    visualType: "grand-metropolis",
+  },
+  {
+    slug: "ai-mind-map",
+    index: "15",
+    title: "AI Anatomy",
+    subtitle: "Interactive visual map of AI mechanics, pipelines & lineage",
+    category: "AI & Vision",
+    featured: false,
+    year: "2026",
+    status: "Open Source",
+    runtime: "Browser (Zero Dependencies)",
+    summary:
+      "Interactive zero-dependency web atlas explaining how modern AI works end-to-end across 3 synchronized views: Bilateral Mind Map, 7-Stage Pipeline Flow, and Chronological Tech Lineage — spanning 10 domain categories.",
+    problem:
+      "Learning how tokens, training objectives, architectures, post-training, and agents connect across AI history is fragmented across textbooks, blog posts, and papers.",
+    approach:
+      "Encodes the full concept graph, pipeline stages, and derivation links in a static ES/JS dataset rendered with custom layout algorithms, SVG Bezier edges, a synchronized minimap, instant search, and a guided auto-play tour.",
+    highlights: [
+      "3 synchronized view modes switched with keys 1/2/3: Bilateral Mind Map, End-to-End Flow, and Tech Lineage",
+      "Toggleable Derived From (amber) and Gave Rise To (cyan) derivation arrows with interactive hover tooltips (key D)",
+      "Instant concept search (/), smooth drag-to-pan, wheel zoom, fit-to-view (F), and interactive minimap HUD",
+      "Step-by-step auto-play Guided Tour, slide-over concept inspector drawer, and dark/light theme toggle",
+    ],
+    architecture: [
+      { layer: "Knowledge Graph", detail: "data/ai-map-data.js — 10 categories, 7 pipeline stages, concept nodes, and lineage edges" },
+      { layer: "Layout & Renderer", detail: "js/layout.js (tree/pipeline/lineage) + js/renderer.js (DOM nodes, SVG Bezier edges, minimap)" },
+      { layer: "App & Inspector", detail: "js/app.js (shortcuts, search, zoom, guided tour) + js/inspector.js (detail drawer)" },
+    ],
+    stack: ["HTML5", "CSS3", "Vanilla JS", "SVG Bezier Graph", "Zero Build"],
+    quickStart: [
+      { label: "Clone & serve statically", command: "git clone https://github.com/kotakbulat/ai-mind-map.git\ncd ai-mind-map\npython -m http.server 8080" },
+    ],
+    githubUrl: "https://github.com/kotakbulat/ai-mind-map",
+    repoName: "kotakbulat/ai-mind-map",
+    visualType: "ai-mind-map",
+  },
+  {
+    slug: "screen-translator",
+    index: "16",
+    title: "Screen Translator",
+    subtitle: "Android floating-overlay CJK OCR & multi-provider translator",
+    category: "Android & Mobile",
+    featured: false,
+    year: "2026",
+    status: "Open Source",
+    runtime: "Android 8+ (Kotlin / Compose)",
+    summary:
+      "Native Android floating-overlay translator that captures any screen via MediaProjection, runs on-device Google ML Kit OCR for Chinese and Japanese text, matches underlying colors, and overlays English translations via Google Online, BYOK DeepL, or offline ML Kit.",
+    problem:
+      "Translating manga, games, or mobile UI text in Chinese or Japanese normally requires switching apps, cropping screenshots manually, and losing visual reading flow.",
+    approach:
+      "Combines a draggable foreground floating bubble with on-device ML Kit CJK recognition, background color sampling for natural inline overlay cards, an LRU translation cache, and selectable online/BYOK/offline providers.",
+    highlights: [
+      "Always-available draggable floating trigger bubble with inline color-matched overlay rendering",
+      "Bundled Google ML Kit Chinese and Japanese OCR recognizers with noise filtering (TextFilter.kt)",
+      "3 providers: zero-key Google Online, BYOK DeepL API (in-app SharedPreferences), and 100% offline ML Kit Translate",
+      "Unit tested JUnit suites for text filtering, LRU cache, and translation clients",
+    ],
+    architecture: [
+      { layer: "Capture & Overlay", detail: "ScreenCapturer.kt (MediaProjection) + FloatingButtonController + TranslationOverlayView" },
+      { layer: "OCR & Styling", detail: "OcrEngine.kt (ML Kit CJK), TextFilter.kt, and ColorSampler.kt for background-matched pills" },
+      { layer: "Translation Layer", detail: "TranslationEngine.kt, GoogleTranslateClient, DeepLTranslateClient, and TranslationCache" },
+    ],
+    stack: ["Kotlin", "Jetpack Compose", "Material 3", "ML Kit OCR", "ML Kit Translate", "MediaProjection"],
+    quickStart: [
+      { label: "Clone & build debug APK", command: "git clone https://github.com/kotakbulat/screen-translator.git\ncd screen-translator\n./gradlew assembleDebug" },
+      { label: "Run unit tests", command: "./gradlew testDebugUnitTest" },
+    ],
+    githubUrl: "https://github.com/kotakbulat/screen-translator",
+    repoName: "kotakbulat/screen-translator",
+    visualType: "screen-translator",
+  },
+  {
+    slug: "tactical-operator",
+    index: "17",
+    title: "Tactical Operator",
+    subtitle: "Offline Android mapping & multi-transport mesh comms app",
+    category: "Android & Mobile",
+    featured: false,
+    year: "2026",
+    status: "Open Source",
+    runtime: "Android 8+ (Kotlin / Compose)",
+    summary:
+      "Offline-first Android situational awareness and field communications suite combining MBTiles/DEM mapping, GNSS integrity monitoring with Pedestrian Dead Reckoning, and multi-radio mesh routing across BLE, Meshtastic, USB LoRa, Wi-Fi Aware, and Wi-Fi P2P.",
+    problem:
+      "Disconnected field teams lose mapping, positioning trust, and team coordination the moment cellular networks drop or GNSS signals degrade.",
+    approach:
+      "Unifies local MBTiles and SRTM DEM (.hgt) terrain archives with a multi-transport MeshCoordinator, real-time GNSS spoofing checks, compass + PDR dead reckoning fallback, and persistent foreground operations backed by a local database.",
+    highlights: [
+      "Offline MBTiles map rendering and SRTM DEM (.hgt) terrain elevation lookups with zero network dependency",
+      "Multi-transport MeshCoordinator: BLE Mesh, Meshtastic BLE + codec, USB LoRa serial, Wi-Fi Aware, and Wi-Fi P2P bridge",
+      "GNSS integrity/spoofing monitor with compass heading and Pedestrian Dead Reckoning (PDR) fallback",
+      "4 Compose screens (Map, Comms, Team, Radio Hardware) plus 6 JUnit test suites",
+    ],
+    architecture: [
+      { layer: "Mesh Transports", detail: "MeshCoordinator, BleMeshTransport, MeshtasticBleTransport/Codec, UsbLoraTransport, WifiAware & WifiP2p" },
+      { layer: "Maps & Sensors", detail: "MbTilesSource, DemElevationSource, GnssIntegrityMonitor, CompassTracker, DeadReckoningTracker" },
+      { layer: "UI & Persistence", detail: "MapScreen, CommsScreen, TeamScreen, RadioHardwareScreen, TacticalDatabase, TacticalOpsService" },
+    ],
+    stack: ["Kotlin", "Jetpack Compose", "BLE Mesh", "Meshtastic", "USB LoRa", "Wi-Fi Aware", "MBTiles"],
+    quickStart: [
+      { label: "Clone & build debug APK", command: "git clone https://github.com/kotakbulat/tactical-operator.git\ncd tactical-operator\n./gradlew assembleDebug" },
+      { label: "Run all 6 unit test suites", command: "./gradlew testDebugUnitTest" },
+    ],
+    githubUrl: "https://github.com/kotakbulat/tactical-operator",
+    repoName: "kotakbulat/tactical-operator",
+    visualType: "tactical-operator",
   },
 ];
 

@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "./Icons";
 import Link from "next/link";
+import { PROJECTS } from "@/data/projects";
 import { SITE } from "@/data/site";
 import { BrandMark } from "./Navbar";
 
@@ -41,7 +42,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link href="/projects" className="text-[var(--ink)] hover:text-[var(--accent)]">
-                  All Projects (12)
+                  All Projects ({PROJECTS.length})
                 </Link>
               </li>
               <li>

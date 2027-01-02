@@ -187,7 +187,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Complete 12-Project Directory */}
+      {/* Complete Project Directory */}
       <section className="border-y border-[var(--line)] bg-[var(--surface-muted)]/35 py-20 backdrop-blur-[2px]">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -196,7 +196,7 @@ export default function HomePage() {
                 Repository Index
               </p>
               <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[var(--ink)] sm:text-4xl">
-                All 12 Open-Source Projects
+                All {PROJECTS.length} Open-Source Projects
               </h2>
               <p className="mt-2 max-w-xl text-sm text-[var(--ink-muted)]">
                 Every project below is documented here and links directly to its

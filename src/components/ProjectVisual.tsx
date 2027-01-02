@@ -425,6 +425,245 @@ function SchematicSvg({ type }: { type: Project["visualType"] }) {
         </svg>
       );
 
+    case "bluearchive-soulslike":
+      return (
+        <svg viewBox="0 0 640 400" className="h-full w-full" aria-hidden="true">
+          <defs>
+            <linearGradient id="ba-beam" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stopColor="#66e0ff" stopOpacity="0.65" />
+              <stop offset="100%" stopColor="#4da6ff" stopOpacity="0.05" />
+            </linearGradient>
+          </defs>
+          <rect width="640" height="400" fill="#0b1428" />
+          {/* Boss HP bar */}
+          <rect x="110" y="34" width="420" height="10" rx="5" fill="#172544" stroke="#36538f" />
+          <rect x="112" y="36" width="290" height="6" rx="3" fill="#f06440" />
+          <text x="320" y="25" textAnchor="middle" fill="#a7c8ff" fontFamily="monospace" fontSize="10">PEROROZILLA · PHASE II · 13-HABIT ADAPTATION</text>
+          {/* Arena floor rings */}
+          <ellipse cx="320" cy="245" rx="230" ry="86" fill="#101f3d" stroke="#4da6ff" strokeOpacity="0.28" strokeWidth="1.5" />
+          <ellipse cx="320" cy="245" rx="145" ry="54" fill="none" stroke="#66e0ff" strokeOpacity="0.2" strokeDasharray="6 6" />
+          {/* Boss halo & silhouette */}
+          <ellipse cx="168" cy="146" rx="58" ry="18" fill="none" stroke="#66e0ff" strokeWidth="2.5" transform="rotate(-14 168 146)" />
+          <circle cx="168" cy="196" r="44" fill="#1a2f57" stroke="#66e0ff" strokeWidth="2" />
+          <circle cx="182" cy="184" r="7" fill="#f06440" />
+          <circle cx="156" cy="186" r="5" fill="#66e0ff" />
+          {/* Sweeping beam cone */}
+          <polygon points="188,194 560,152 560,296" fill="url(#ba-beam)" />
+          <line x1="188" y1="194" x2="560" y2="224" stroke="#66e0ff" strokeWidth="2" strokeDasharray="6 4" />
+          {/* 3-character squad rings */}
+          {[
+            { x: 410, y: 218, name: "YUUKA", color: "#5b8def", active: true },
+            { x: 472, y: 256, name: "HASUMI", color: "#f06440", active: false },
+            { x: 356, y: 274, name: "SUZUMI", color: "#34d399", active: false },
+          ].map((c) => (
+            <g key={c.name}>
+              <ellipse cx={c.x} cy={c.y + 12} rx="24" ry="9" fill="none" stroke={c.color} strokeWidth={c.active ? "2.5" : "1.5"} strokeOpacity={c.active ? 1 : 0.6} />
+              <circle cx={c.x} cy={c.y - 4} r="10" fill={c.color} fillOpacity={c.active ? 0.9 : 0.45} />
+              <text x={c.x} y={c.y + 34} textAnchor="middle" fill="#cbd5e1" fontFamily="monospace" fontSize="9">{c.name}</text>
+            </g>
+          ))}
+          {/* EX bar HUD */}
+          <rect x="48" y="346" width="220" height="12" rx="6" fill="#13203b" stroke="#2d4778" />
+          <rect x="50" y="348" width="152" height="8" rx="4" fill="#66e0ff" />
+          <text x="50" y="338" fill="#66e0ff" fontFamily="monospace" fontSize="10">EX GAUGE · 6.9 / 10 · ACTIVE RELOAD</text>
+          <text x="415" y="356" fill="#9fb0c9" fontFamily="monospace" fontSize="10">THREE.JS · OFFLINE GLB</text>
+        </svg>
+      );
+
+    case "grand-metropolis":
+      return (
+        <svg viewBox="0 0 640 400" className="h-full w-full" aria-hidden="true">
+          <rect width="640" height="400" fill="#0d1714" />
+          {/* Board frame */}
+          <rect x="170" y="36" width="300" height="300" rx="8" fill="#132922" stroke="#d4af37" strokeWidth="3" />
+          <rect x="218" y="84" width="204" height="204" fill="#0f211b" stroke="#d4af37" strokeOpacity="0.6" strokeWidth="1.5" />
+          {/* Corner tiles */}
+          {[
+            [170, 36, "FP"], [422, 36, "JAIL"],
+            [170, 288, "GO"], [422, 288, "TAX"],
+          ].map(([x, y, label]) => (
+            <g key={label as string}>
+              <rect x={x as number} y={y as number} width="48" height="48" fill="#18332a" stroke="#d4af37" strokeWidth="1.2" />
+              <text x={(x as number) + 24} y={(y as number) + 28} textAnchor="middle" fill="#d4af37" fontFamily="monospace" fontSize="10" fontWeight="bold">{label}</text>
+            </g>
+          ))}
+          {/* Colored deed strips along top & bottom */}
+          {["#f06440", "#f06440", "#eab308", "#34d399", "#34d399", "#5b8def"].map((c, i) => (
+            <g key={i}>
+              <rect x={222 + i * 33} y={38} width="29" height="10" fill={c} rx="1" />
+              <rect x={222 + i * 33} y={324} width="29" height="10" fill={c} rx="1" />
+              <rect x={172} y={88 + i * 33} width="10" height="29" fill={c} rx="1" />
+              <rect x={458} y={88 + i * 33} width="10" height="29" fill={c} rx="1" />
+            </g>
+          ))}
+          {/* Center title & dice */}
+          <text x="320" y="168" textAnchor="middle" fill="#d4af37" fontFamily="sans-serif" fontSize="16" fontWeight="700" letterSpacing="2">METROPOLIS</text>
+          <text x="320" y="186" textAnchor="middle" fill="#8fb7aa" fontFamily="monospace" fontSize="9">40 SPACES · PRIVATE ROOM</text>
+          <g transform="translate(286, 206) rotate(-10)">
+            <rect width="30" height="30" rx="6" fill="#f6f4ef" />
+            <circle cx="9" cy="9" r="2.6" fill="#111315" />
+            <circle cx="15" cy="15" r="2.6" fill="#111315" />
+            <circle cx="21" cy="21" r="2.6" fill="#111315" />
+          </g>
+          <g transform="translate(328, 210) rotate(12)">
+            <rect width="30" height="30" rx="6" fill="#d4af37" />
+            <circle cx="9" cy="9" r="2.6" fill="#111315" />
+            <circle cx="21" cy="9" r="2.6" fill="#111315" />
+            <circle cx="9" cy="21" r="2.6" fill="#111315" />
+            <circle cx="21" cy="21" r="2.6" fill="#111315" />
+          </g>
+          {/* Side telemetry */}
+          <text x="48" y="370" fill="#d4af37" fontFamily="monospace" fontSize="10">RFC 6455 WEBSOCKET · ZERO NPM DEPS · ROOM CODE</text>
+          <text x="515" y="120" fill="#9fb0c9" fontFamily="monospace" fontSize="10">ROOM</text>
+          <rect x="498" y="130" width="94" height="30" rx="6" fill="#152c25" stroke="#d4af37" />
+          <text x="545" y="149" textAnchor="middle" fill="#f2efe9" fontFamily="monospace" fontSize="12" fontWeight="bold">K7M4XP</text>
+        </svg>
+      );
+
+    case "ai-mind-map":
+      return (
+        <svg viewBox="0 0 640 400" className="h-full w-full" aria-hidden="true">
+          <rect width="640" height="400" fill="#0d111a" />
+          {/* Bilateral curved tree edges */}
+          {[
+            { y: 92, c: "#38bdf8", label: "DATA & TOKENS", side: -1 },
+            { y: 158, c: "#818cf8", label: "OPTIMIZATION", side: -1 },
+            { y: 224, c: "#c084fc", label: "POST-TRAINING", side: -1 },
+            { y: 290, c: "#fb7185", label: "INFERENCE", side: -1 },
+            { y: 92, c: "#f59e0b", label: "CLASSICAL ML", side: 1 },
+            { y: 158, c: "#2dd4bf", label: "TRANSFORMERS", side: 1 },
+            { y: 224, c: "#34d399", label: "DIFFUSION", side: 1 },
+            { y: 290, c: "#eab308", label: "AGENTS & TOOLS", side: 1 },
+          ].map((n) => {
+            const tx = n.side < 0 ? 186 : 454;
+            const cx1 = n.side < 0 ? 236 : 404;
+            const cx2 = n.side < 0 ? 250 : 390;
+            const sx = n.side < 0 ? 268 : 372;
+            return (
+              <g key={n.label}>
+                <path
+                  d={`M${sx},192 C${cx2},192 ${cx1},${n.y} ${tx},${n.y}`}
+                  fill="none"
+                  stroke={n.c}
+                  strokeWidth="2"
+                  strokeOpacity="0.65"
+                />
+                <rect
+                  x={n.side < 0 ? 48 : 454}
+                  y={n.y - 18}
+                  width="138"
+                  height="36"
+                  rx="8"
+                  fill="#151b29"
+                  stroke={n.c}
+                  strokeWidth="1.5"
+                />
+                <text
+                  x={n.side < 0 ? 117 : 523}
+                  y={n.y + 4}
+                  textAnchor="middle"
+                  fill="#e2e8f0"
+                  fontFamily="monospace"
+                  fontSize="10"
+                >
+                  {n.label}
+                </text>
+              </g>
+            );
+          })}
+          {/* Derivation dashed arc */}
+          <path d="M523,110 C596,130 596,140 523,140" fill="none" stroke="#22d3ee" strokeWidth="1.5" strokeDasharray="4 4" />
+          {/* Core node */}
+          <rect x="266" y="160" width="108" height="64" rx="14" fill="#172033" stroke="#f06440" strokeWidth="2.5" />
+          <text x="320" y="189" textAnchor="middle" fill="#f8fafc" fontFamily="sans-serif" fontSize="13" fontWeight="700">AI</text>
+          <text x="320" y="207" textAnchor="middle" fill="#9fb0c9" fontFamily="monospace" fontSize="10">ANATOMY</text>
+          <text x="320" y="358" textAnchor="middle" fill="#94a3b8" fontFamily="monospace" fontSize="10">MIND MAP [1] · PIPELINE [2] · LINEAGE [3]</text>
+        </svg>
+      );
+
+    case "screen-translator":
+      return (
+        <svg viewBox="0 0 640 400" className="h-full w-full" aria-hidden="true">
+          <rect width="640" height="400" fill="#0d121a" />
+          {/* Android handset silhouette */}
+          <rect x="218" y="28" width="204" height="344" rx="26" fill="#151c27" stroke="#36465e" strokeWidth="3" />
+          <rect x="232" y="54" width="176" height="292" rx="14" fill="#0f151f" stroke="#243044" />
+          <rect x="292" y="38" width="56" height="6" rx="3" fill="#2c3a50" />
+          {/* Original OCR boxes */}
+          <rect x="248" y="84" width="144" height="34" rx="6" fill="none" stroke="#5b8def" strokeDasharray="4 3" strokeWidth="1.5" />
+          <text x="320" y="106" textAnchor="middle" fill="#93c5fd" fontFamily="sans-serif" fontSize="14">今日はいい天気</text>
+          {/* Translated inline overlay */}
+          <rect x="248" y="128" width="144" height="38" rx="8" fill="#1e2c42" stroke="#34d399" strokeWidth="1.8" />
+          <text x="320" y="151" textAnchor="middle" fill="#e2e8f0" fontFamily="sans-serif" fontSize="12" fontWeight="600">Nice weather today</text>
+          <rect x="248" y="188" width="116" height="30" rx="6" fill="none" stroke="#5b8def" strokeDasharray="4 3" strokeWidth="1.5" />
+          <text x="306" y="208" textAnchor="middle" fill="#93c5fd" fontFamily="sans-serif" fontSize="13">开始游戏</text>
+          <rect x="248" y="226" width="116" height="34" rx="8" fill="#2a1d1b" stroke="#f06440" strokeWidth="1.8" />
+          <text x="306" y="247" textAnchor="middle" fill="#f8fafc" fontFamily="sans-serif" fontSize="12" fontWeight="600">Start Game</text>
+          {/* Floating trigger bubble */}
+          <circle cx="386" cy="296" r="18" fill="#f06440" />
+          <text x="386" y="301" textAnchor="middle" fill="#ffffff" fontFamily="monospace" fontSize="11" fontWeight="bold">文A</text>
+          {/* Left & right callout pills */}
+          <text x="52" y="114" fill="#5b8def" fontFamily="monospace" fontSize="10">ML KIT CJK OCR</text>
+          <text x="52" y="134" fill="#94a3b8" fontFamily="monospace" fontSize="10">MediaProjection</text>
+          <text x="52" y="154" fill="#34d399" fontFamily="monospace" fontSize="10">ColorSampler</text>
+          <text x="454" y="114" fill="#f06440" fontFamily="monospace" fontSize="10">PROVIDERS</text>
+          <text x="454" y="136" fill="#cbd5e1" fontFamily="monospace" fontSize="10">• Google Online</text>
+          <text x="454" y="156" fill="#cbd5e1" fontFamily="monospace" fontSize="10">• DeepL (BYOK)</text>
+          <text x="454" y="176" fill="#34d399" fontFamily="monospace" fontSize="10">• Offline ML Kit</text>
+        </svg>
+      );
+
+    case "tactical-operator":
+      return (
+        <svg viewBox="0 0 640 400" className="h-full w-full" aria-hidden="true">
+          <rect width="640" height="400" fill="#0b1210" />
+          {/* Tactical grid */}
+          {Array.from({ length: 12 }).map((_, i) => (
+            <line key={`v${i}`} x1={40 + i * 52} y1="30" x2={40 + i * 52} y2="335" stroke="#34d399" strokeOpacity="0.08" />
+          ))}
+          {Array.from({ length: 7 }).map((_, i) => (
+            <line key={`h${i}`} x1="40" y1={30 + i * 50} x2="600" y2={30 + i * 50} stroke="#34d399" strokeOpacity="0.08" />
+          ))}
+          {/* Topo contour ellipses */}
+          <ellipse cx="260" cy="185" rx="165" ry="102" fill="none" stroke="#34d399" strokeOpacity="0.22" strokeWidth="1.2" />
+          <ellipse cx="260" cy="185" rx="115" ry="70" fill="none" stroke="#34d399" strokeOpacity="0.3" strokeWidth="1.2" />
+          <ellipse cx="260" cy="185" rx="64" ry="38" fill="none" stroke="#34d399" strokeOpacity="0.38" strokeWidth="1.2" />
+          {/* Mesh network links */}
+          {[
+            [185, 165, 290, 148],
+            [290, 148, 378, 224],
+            [185, 165, 260, 250],
+            [260, 250, 378, 224],
+            [290, 148, 260, 250],
+          ].map(([x1, y1, x2, y2], i) => (
+            <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#5b8def" strokeWidth="1.8" strokeDasharray="5 4" />
+          ))}
+          {/* Team nodes */}
+          {[
+            { x: 185, y: 165, label: "ALPHA-1", c: "#34d399" },
+            { x: 290, y: 148, label: "BRAVO-2", c: "#5b8def" },
+            { x: 260, y: 250, label: "RELAY-LORA", c: "#f06440" },
+            { x: 378, y: 224, label: "CHARLIE-3", c: "#34d399" },
+          ].map((u) => (
+            <g key={u.label}>
+              <circle cx={u.x} cy={u.y} r="13" fill={u.c} fillOpacity="0.18" stroke={u.c} strokeWidth="2" />
+              <circle cx={u.x} cy={u.y} r="3.5" fill={u.c} />
+              <text x={u.x} y={u.y + 26} textAnchor="middle" fill="#e2e8f0" fontFamily="monospace" fontSize="9">{u.label}</text>
+            </g>
+          ))}
+          {/* Compass rose */}
+          <g transform="translate(526, 112)">
+            <circle cx="0" cy="0" r="42" fill="#0f1b17" stroke="#34d399" strokeOpacity="0.6" strokeWidth="1.5" />
+            <polygon points="0,-32 6,0 0,32 -6,0" fill="#f06440" />
+            <text x="0" y="-48" textAnchor="middle" fill="#34d399" fontFamily="monospace" fontSize="10" fontWeight="bold">N</text>
+            <text x="0" y="60" textAnchor="middle" fill="#9fb0c9" fontFamily="monospace" fontSize="9">HDG 042°</text>
+          </g>
+          {/* Telemetry strip */}
+          <rect x="44" y="344" width="552" height="32" rx="6" fill="#101a16" stroke="#243a31" />
+          <text x="62" y="364" fill="#34d399" fontFamily="monospace" fontSize="10">MBTILES · SRTM DEM · BLE · MESHTASTIC · USB LORA · WI-FI AWARE · GNSS/PDR</text>
+        </svg>
+      );
+
     case "yt-downloader":
     default:
       return (

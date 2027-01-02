@@ -4,8 +4,7 @@ import { PROJECTS } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description:
-    "Browse documentation, architecture breakdowns, and GitHub source links for all 12 KotakBulat engineering projects.",
+  description: `Browse documentation, architecture breakdowns, and GitHub source links for all ${PROJECTS.length} KotakBulat engineering projects.`,
 };
 
 export default function ProjectsPage() {
